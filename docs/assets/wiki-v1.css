@@ -1,0 +1,75 @@
+.wy-nav-content { max-width: 1200px; }
+.rst-content img { border: 1px solid #e1e4e5; border-radius: 6px; }
+
+/* Code as in an editor (VS Code / Monaco): dark theme (hljs vs2015, mkdocs.yml) and a monospace font */
+.rst-content pre,
+.rst-content pre code,
+.rst-content code {
+  font-family: Menlo, Monaco, Consolas, "Cascadia Code", "Fira Code", "Courier New", monospace;
+}
+.rst-content pre {
+  background: #1e1e1e;
+  border: 1px solid #2d2d2d;
+  border-radius: 6px;
+  padding: 0;
+  margin: 0 0 1.5em;
+  overflow-x: auto;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+.rst-content pre code,
+.rst-content pre code.hljs,
+.rst-content pre .hljs {
+  display: block;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border: none;
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre;
+  tab-size: 2;
+}
+/* VS Code Dark+ colours that vs2015 leaves plain */
+.rst-content pre code .hljs-title.function_,
+.rst-content pre code .hljs-title.function_.invoke__ { color: #dcdcaa; }
+.rst-content pre code .hljs-property,
+.rst-content pre code .hljs-variable,
+.rst-content pre code .hljs-params { color: #9cdcfe; }
+.rst-content pre code .hljs-title.class_ { color: #4ec9b0; }
+.rst-content pre code .hljs-keyword.control { color: #c586c0; }
+
+/* the language selector, under the search box */
+.lang-switch { margin-top: .6em; font-size: .85em; }
+.lang-switch a { color: #fcfcfc; opacity: .75; margin: 0 .35em; }
+.lang-switch a.current { opacity: 1; font-weight: 700; text-decoration: underline; }
+
+/* the groups of the side menu fold (wiki-v1.js) */
+.wy-menu-vertical > ul[hidden] { display: none; }
+.wy-menu-vertical p.caption .menu-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.wy-menu-vertical p.caption .menu-group::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.wy-menu-vertical p.caption .menu-group[aria-expanded="true"]::after { transform: rotate(45deg); }
+.wy-menu-vertical p.caption .menu-group:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* the text of a table wraps instead of being cut at the right; the code in it stays whole */
+.wy-table-responsive table td, .wy-table-responsive table th { white-space: normal; }
