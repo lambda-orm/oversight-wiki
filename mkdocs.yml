@@ -1,0 +1,78 @@
+site_name: oversight wiki
+site_description: oversight — what runs, how it is related and how it is doing, from a definition in YAML
+docs_dir: docs
+site_dir: site
+site_url: https://lambda-orm.github.io/oversight-wiki/
+repo_url: https://github.com/lambda-orm/oversight
+# a page is edited in the repository of the wiki, not in the one of the code
+edit_uri: https://github.com/lambda-orm/oversight-wiki/edit/main/docs/
+use_directory_urls: true
+
+theme:
+  name: readthedocs
+  # the language selector (overrides/main.html)
+  custom_dir: overrides
+  hljs_style: vs2015
+  titles_only: true
+
+extra_css:
+  # a new name when they change: a browser never mixes a cached old one with the new pages
+  - assets/wiki-v1.css
+extra_javascript:
+  - assets/wiki-v1.js
+
+plugins:
+  - search
+  - i18n:
+      # a translation is next to its page: GettingStarted.md, GettingStarted.es.md
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: es
+          name: Español
+          build: true
+          site_description: oversight — qué corre, cómo se relaciona y cómo está, a partir de una definición en YAML
+          nav_translations:
+            Start: Inicio
+            Overview: Introducción
+            Getting started: Primeros pasos
+            Deploying: Despliegue
+            Labs: Laboratorios
+            Definition: Definición
+            The definition: La definición
+            Sources and stages: Sources y stages
+            Observability: Observabilidad
+            Views and roles: Vistas y roles
+            Use: Uso
+            The IDE: El IDE
+            Agents (MCP): Agentes (MCP)
+            HTTP API: API HTTP
+            Security: Seguridad
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Start:
+      - Overview: index.md
+      - Getting started: GettingStarted.md
+      - Deploying: Deploying.md
+      - Labs: Labs.md
+  - Definition:
+      - The definition: Definition.md
+      - Sources and stages: Sources.md
+      - Observability: Observability.md
+      - Views and roles: Views.md
+  - Use:
+      - The IDE: Ide.md
+      - Agents (MCP): Mcp.md
+      - HTTP API: Api.md
+      - Security: Security.md
